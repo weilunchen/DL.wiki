@@ -97,16 +97,7 @@ A full colour image of a crack in CFD dataset and its corresponding segmentation
 Crack500 is a dataset that consists of 1500 high-resolution images, also of coloured images of cracks in roads and pavements. The dataset has been pre-separated into train, validation and test subsets. Furthermore, each image is also available as multiple cropped images that can connect together to form the full image. As these images are smaller, they are easier to work with. These images have a resolution of 640 x 360 pixels. Each of the JPG images is accompanied by its segmented PNG counterpart that has the same file name (minus the file extension, of course).
 
 ![](https://github.com/weilunchen/DL/blob/unet_model/images/eefbafdd9f7f785f4021f19891856561.png)
-Crack500 full sized image
-
-
-
-→
-
-
-Cropped images
-
-
+Crack500 full sized image → Cropped images
 
 The Crack500 and CFD files can be downloaded on this GitHub page: https://github.com/fyangneil/pavement-crack-detection
 
