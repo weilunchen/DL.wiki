@@ -59,7 +59,7 @@ All code written for this project can be found here: https://github.com/weilunch
 
 
 
-Replication & Implementation of the model
+# Replication & Implementation of the model
 
 We have decided to fully replicate the model used in the paper ourselves. The model was coded in Pytorch. The following figure depicts the model proposed in the paper: 
 
@@ -98,7 +98,7 @@ The paper used a dice coefficient loss function3 to determine the loss of the mo
 Where ŷ is the predicted output and y is the ground truth. Then the loss is determined by the division of the element wise multiplication and the sum of all matrix elements of the output and the ground truth.
 
 The paper proposed an AdamW optimizer and a One Cycle scheduler for optimizer and scheduling during training. Pytorch provided both methods.
-Datasets
+# Datasets
 
 In order to evaluate and debug the models we used the following datasets:
 
@@ -156,7 +156,7 @@ In order to speed up the training of the model, we applied GPU acceleration with
 For feeding the model we used PyTorch’s DataLoader class. This allowed the model to use all available CPU cores for fetching images.
 
 
-Results
+# Results
 
 The following table depicts the results obtained by the authors:
 
@@ -178,12 +178,12 @@ Furthermore, we tried to simplify the model to determine if the complexity of th
 In order to dig deeper we made use of the library and dashboard of Weights and Biases (wandb) to debug our model at the parameter level. We ran the model and collected data, which was sent to the Weights and Biases dashboard. After the run we looked at the change of parameters over time to see whether we could spot anomalies, but these efforts also remained fruitless.
 
 
-Conclusion
+# Conclusion
 
 We have implemented the U-Net based model with ResNet-34 as an encoder from scratch. The used datasets were preprocessed as the paper had mentioned. However, we were not able to produce results from the implemented model. Although the model did seem to be learning, it would not converge to a minimum. Given more time, we could improve our model or opt to use existing code to reproduce the paper.
 
 
-References
+# References
 
 [1] Lau, S. L. H., Chong, E. K. P., Yang, X., & Wang, X. (2020). Automated Pavement Crack Segmentation Using U-Net-Based Convolutional Neural Network. IEEE Access, 8, 114892–114899. https://doi.org/10.1109/access.2020.3003638
 
