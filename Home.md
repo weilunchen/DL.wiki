@@ -1,1 +1,1 @@
-Welcome to the DL wiki!
+Welcome to the DL Blog!
