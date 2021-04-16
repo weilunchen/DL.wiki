@@ -10,6 +10,7 @@ Marciano Jorden (4203992), m.r.f.jorden@student.tudelft.nl
 
 16th April 2021
 
+![](https://drive.google.com/file/d/1W0ps5Os_EGeOpfAfoO3abpJ1AL76ynmu/view?usp=sharing)
 
 
 
@@ -38,8 +39,7 @@ Marciano Jorden (4203992), m.r.f.jorden@student.tudelft.nl
 
 
 
-
-Introduction
+# Introduction
 
 This blog has the educative purpose of showing the process behind our project of replicating the results of the paper: Automated Pavement Crack Segmentation Using U-Net-Based Convolutional Neural Network, written by Lau et al. (2020)1.
 
