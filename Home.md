@@ -105,7 +105,7 @@ In order to evaluate and debug the models we used the following datasets:
 Segmented MNIST
 CFD4
 Crack5005
-Segmented MNIST 
+## Segmented MNIST 
 
 The segmented MNIST is the first dataset that we used, and it was the most often used. We created this dataset by taking the images of the standard MNIST dataset and masking its pixel intensity values. The standard MNIST is a collection of 60,000 handwritten digits and is used a lot by machine learning users. MNIST images have a one-dimensional color space with pixel values ranging from 0 (represented as pure black) to 255 (represented as pure white). The mask simply converts all pixel values above 128 (the half-point) to 255 and values lower to 0. The intention of these segmented images is to be used as labels for the original images. The original MNIST dataset can be found here: http://yann.lecun.com/exdb/mnist/
 
@@ -115,14 +115,14 @@ Left: a standard MNIST image (upscaled). Right: the same image after segmentatio
 You might think that there is not much of a challenge to learn to segment MNIST data, and you are entirely correct. The purpose of this dataset is to test whether the model trains correctly. We start with a dataset that would be simple to learn, so whenever the model does not perform well we can know for sure that the problem is related to bugs in the model and not the complexity of the dataset.
 
 Another thing to mention is that at the same time that we mask the images we also scale the images to create multiple versions of this dataset. The smallest images have a size of 32 x 32 pixels, while the largest images are 320 x 320 pixels. The 32 x 32 sized images train considerably faster than the larger images, so we mainly used these to speed up development.
-CFD
+## CFD
 
 CFD, or CrackForest Dataset, consists of 118 images of pavement cracks. This dataset was used in a ratio of 60:40 by the authors of the paper to their U-Net based model. The authors expanded this dataset by resizing the images to 128, 256 and 320. This dataset contains coloured images and ground truths of cracks in pavements. The ground truths are available in a MAT file format. By preprocessing these MAT files in Python, we can get the corresponding segmentation ground truth image back. The following figures illustrate a pavement crack and its processed ground truth:
 
 
 A full colour image of a crack in CFD dataset and its corresponding segmentation
 
-Crack500
+## Crack500
 
 Crack500 is a dataset that consists of 1500 high-resolution images, also of coloured images of cracks in roads and pavements. The dataset has been pre-separated into train, validation and test subsets. Furthermore, each image is also available as multiple cropped images that can connect together to form the full image. As these images are smaller, they are easier to work with. These images have a resolution of 640 x 360 pixels. Each of the JPG images is accompanied by its segmented PNG counterpart that has the same file name (minus the file extension, of course).
 
@@ -140,7 +140,7 @@ Cropped images
 
 The Crack500 and CFD files can be downloaded on this GitHub page: https://github.com/fyangneil/pavement-crack-detection
 
-Transformations
+## Transformations
 
 Just like in the experiment we try to reproduce we rescale the images to 128 x 128, 256 x 256 and 320 x 320 pixels. Before feeding the batches into the model we randomly transform the images. This is useful as it teaches the model to generalize to images in multiple orientations, which should increase the test accuracy. Three kinds transformations are performed:
 Random rotations over any degree, the corners are augmented with mirrored versions of the image if needed.
@@ -149,7 +149,7 @@ Random increase or decrease of the light balance and contrast by a change of 0.0
 
 
 
-Hardware acceleration
+# Hardware acceleration
 
 In order to speed up the training of the model, we applied GPU acceleration with PyTorch and CUDA. As our computers were dated in terms of internal hardware, we looked at cloud alternatives. With Google Cloud Computing credits assigned at the start of this project, it only seemed natural to choose Google Cloud as the platform to train our model on. However, we found that virtual machine instances with GPUs were not available all the time. This is likely a result of the current GPU shortage and will resolve over time.
 
@@ -162,7 +162,7 @@ The following table depicts the results obtained by the authors:
 
 
 Unfortunately, we were unable to reproduce the given results due to technical complications. Our implemented model did improve on the loss in training. However, after a while the loss converged and would not decrease further. Sadly, this loss was still too high to make any meaningful segmentations. This is the reason we could not provide result tables to match the original paper.
-Debugging
+# Debugging
 
 
 We have spent many hours to debug the model. As we noticed that good model and parameter debugging guides are scarce we provide a summary of our process.
