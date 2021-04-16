@@ -1,5 +1,3 @@
-Welcome to the DL Blog!
-
 Deep Learning (CS4240)
 Reproduction Project Blog Post
 Group number 17
@@ -41,15 +39,15 @@ Marciano Jorden (4203992), m.r.f.jorden@student.tudelft.nl
 
 
 
-# Introduction
+Introduction
 
-This blog has the purpose of showing the process of replicating the results of the paper: Automated Pavement Crack Segmentation Using U-Net-Baster Convolutional Neural Network, written by Lau et al. (2020).
+This blog has the educative purpose of showing the process behind our project of replicating the results of the paper: Automated Pavement Crack Segmentation Using U-Net-Based Convolutional Neural Network, written by Lau et al. (2020)1.
 
-Automated pavement crack image segmentation is of great importance, as crack formations in pavements could pose risks to the users of the road. The proposed paper illustrates that there are great costs in accidents caused by pavement tearing. This would be $217.5 billion in the US alone1. 
+Automated pavement crack image segmentation is of great importance, as crack formations in pavements could pose risks to the users of the road. The proposed paper illustrates that there are great costs in accidents caused by pavement tearing. This would be $217.5 billion in the US alone1.
 
 Many pavement crack systems utilise line-scan or area-scan cameras to detect cracks. A computational improvement would be to segment the pavement cracks from the road background. Techniques such as thresholding, mathematical morphology or edge detection come to mind.  However, these techniques are very prone to noise in images and typically do not generalize well. 
 
-This paper1 proposes a deep learning approach to the image segmentation problem in pavement cracks. More specifically, this paper proposes a network architecture based on the U-Net model coupled with a pre-trained ResNet-34 model as encoder. The proclaimed results of the paper would illustrate that this deep learning approach outperformed existing models.
+This paper proposes a deep learning approach to the image segmentation problem in pavement cracks. More specifically, this paper proposes a network architecture based on the U-Net model coupled with a pre-trained ResNet-34 model as encoder. The proclaimed results of the paper would illustrate that this deep learning approach outperformed existing models.
 
 The aim of this project is to reproduce the obtained results of the authors found in tables 1 and 2 of their paper.  We will try to elaborate our approach to several aspects to this reproduction attempt. In particular we will dive deeper into the following aspects:
 
@@ -100,13 +98,13 @@ The paper used a dice coefficient loss function3 to determine the loss of the mo
 Where ŷ is the predicted output and y is the ground truth. Then the loss is determined by the division of the element wise multiplication and the sum of all matrix elements of the output and the ground truth.
 
 The paper proposed an AdamW optimizer and a One Cycle scheduler for optimizer and scheduling during training. Pytorch provided both methods.
-# Datasets
+Datasets
 
 In order to evaluate and debug the models we used the following datasets:
 
 Segmented MNIST
-CFD
-Crack500
+CFD4
+Crack5005
 Segmented MNIST 
 
 The segmented MNIST is the first dataset that we used, and it was the most often used. We created this dataset by taking the images of the standard MNIST dataset and masking its pixel intensity values. The standard MNIST is a collection of 60,000 handwritten digits and is used a lot by machine learning users. MNIST images have a one-dimensional color space with pixel values ranging from 0 (represented as pure black) to 255 (represented as pure white). The mask simply converts all pixel values above 128 (the half-point) to 255 and values lower to 0. The intention of these segmented images is to be used as labels for the original images. The original MNIST dataset can be found here: http://yann.lecun.com/exdb/mnist/
@@ -158,13 +156,13 @@ In order to speed up the training of the model, we applied GPU acceleration with
 For feeding the model we used PyTorch’s DataLoader class. This allowed the model to use all available CPU cores for fetching images.
 
 
-# Results
+Results
 
 The following table depicts the results obtained by the authors:
 
 
 Unfortunately, we were unable to reproduce the given results due to technical complications. Our implemented model did improve on the loss in training. However, after a while the loss converged and would not decrease further. Sadly, this loss was still too high to make any meaningful segmentations. This is the reason we could not provide result tables to match the original paper.
-# Debugging
+Debugging
 
 
 We have spent many hours to debug the model. As we noticed that good model and parameter debugging guides are scarce we provide a summary of our process.
@@ -175,19 +173,17 @@ The used optimizer and loss criterion was implemented with the PyTorch library. 
 
 A next step would be to examine the written train method. The structure of our train method was fairly standard. For a number of epochs, we would train our model on the train set and verify on the test set. At the start of each training iteration, the gradient of the optimizer/model would be put on zero with optimizer.zero_grad() and at the end of each training iteration we would move forward with optimizer.step() and scheduler.step().
 
-Furthermore, we tried to simplify the model to determine if the complexity of the initial model is the cause of the error. We have reduced the UNet model to only the upper two levels and after that only the upper level. We also replaced the Upsample blocks with simple transpose convolutions. However, these alterations coped with the same problem and proved to be non beneficial in our debugging journey.
+Furthermore, we tried to simplify the model to determine if the complexity of the initial model is the cause of the error. We have reduced the U-Net model to only the upper two levels and after that only the upper level. We also replaced the Upsample blocks with simple transpose convolutions. However, these alterations coped with the same problem and proved to be non beneficial in our debugging journey.
 
 In order to dig deeper we made use of the library and dashboard of Weights and Biases (wandb) to debug our model at the parameter level. We ran the model and collected data, which was sent to the Weights and Biases dashboard. After the run we looked at the change of parameters over time to see whether we could spot anomalies, but these efforts also remained fruitless.
 
 
-# Conclusion
+Conclusion
 
 We have implemented the U-Net based model with ResNet-34 as an encoder from scratch. The used datasets were preprocessed as the paper had mentioned. However, we were not able to produce results from the implemented model. Although the model did seem to be learning, it would not converge to a minimum. Given more time, we could improve our model or opt to use existing code to reproduce the paper.
 
 
-
-
-# References
+References
 
 [1] Lau, S. L. H., Chong, E. K. P., Yang, X., & Wang, X. (2020). Automated Pavement Crack Segmentation Using U-Net-Based Convolutional Neural Network. IEEE Access, 8, 114892–114899. https://doi.org/10.1109/access.2020.3003638
 
@@ -197,6 +193,7 @@ We have implemented the U-Net based model with ResNet-34 as an encoder from scra
 neural networks for volumetric medical image segmentation,'' 2016,
 arXiv:1606.04797. [Online]. Available: http://arxiv.org/abs/1606.04797
 
+[4] Shi, Y., Cui, L., Qi, Z., Meng, F., & Chen, Z. (2016). Automatic Road Crack Detection Using Random Structured Forests. IEEE Transactions on Intelligent Transportation Systems, 17(12), 3434–3445. https://doi.org/10.1109/tits.2016.2552248
 
-
+[5] Zhang, L., Yang, F., Daniel Zhang, Y., & Zhu, Y. J. (2016). Road crack detection using deep convolutional neural network. 2016 IEEE International Conference on Image Processing (ICIP), 3708–3712. https://doi.org/10.1109/icip.2016.7533052
 
