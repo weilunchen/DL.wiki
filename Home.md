@@ -102,9 +102,7 @@ The paper proposed an AdamW optimizer and a One Cycle scheduler for optimizer an
 
 In order to evaluate and debug the models we used the following datasets:
 
-Segmented MNIST
-CFD4
-Crack5005
+Segmented MNIST, CFD4 and Crack5005
 ## Segmented MNIST 
 
 The segmented MNIST is the first dataset that we used, and it was the most often used. We created this dataset by taking the images of the standard MNIST dataset and masking its pixel intensity values. The standard MNIST is a collection of 60,000 handwritten digits and is used a lot by machine learning users. MNIST images have a one-dimensional color space with pixel values ranging from 0 (represented as pure black) to 255 (represented as pure white). The mask simply converts all pixel values above 128 (the half-point) to 255 and values lower to 0. The intention of these segmented images is to be used as labels for the original images. The original MNIST dataset can be found here: http://yann.lecun.com/exdb/mnist/
