@@ -10,33 +10,7 @@ Marciano Jorden (4203992), m.r.f.jorden@student.tudelft.nl
 
 16th April 2021
 
-
 ![](https://github.com/weilunchen/DL/blob/unet_model/images/8438fda5b3ea123bd487c68bd6754bf2.png)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 # Introduction
 
@@ -61,8 +35,7 @@ All code written for this project can be found here: https://github.com/weilunch
 # Replication & Implementation of the model
 
 We have decided to fully replicate the model used in the paper ourselves. The model was coded in Pytorch. The following figure depicts the model proposed in the paper: 
-
-
+![](https://github.com/weilunchen/DL/blob/unet_model/images/90ee81446ff188d8d157906d01dcd461.png)
 Figure 1: Network Architecture of the proposed model1 
 
 
@@ -76,24 +49,24 @@ UpSample Block: This block consists of the following operations; ReLU, batch nor
 
 Concurrent Spatial, Channel Squeeze and Excitation (scSE) is a concurrent action performance by a Spatial Squeeze and Channel Excitation block (cSE) as well as a Channel Squeeze and Spatial Excitation block (sSE). This method is proposed here and the needed operations can be depicted in figure 2.
 
-
+![](https://github.com/weilunchen/DL/blob/unet_model/images/ebd9cf14ae4382348c271b542c433277%20(1).png)
 Figure 2: Concurrent Spatial, Channel Squeeze and Excitation (scSE)2
 
 We will provide code snippets for each of the main components.
 
-
+![](https://github.com/weilunchen/DL/blob/unet_model/images/651a8753dd84b3cc1d2d12d7338275eb.png)
 Figure 3: Code snippet of the ResNet Start block
 
-
+![](https://github.com/weilunchen/DL/blob/unet_model/images/707f24c5de3425c45aa3498f23bbbfde.png)
 Figure 4: Code snippet of the ResNet Unit block
 
-
+![](https://github.com/weilunchen/DL/blob/unet_model/images/f1a677c4790d50f9fd427729ca4bad69.png)
 Figure 5: Code snippet of the UpSample block
 
 Furthermore, as figure 1 already depicts, each ResNet module consists of varying sizes of ResNet unit blocks. In the code repository, under the file resnet34_scratch.py, the class UNet implements the various components into the proposed model. In the forward method of this UNet class, we define the possible skip connections, and concatenations found in the model. 
 
 The paper used a dice coefficient loss function3 to determine the loss of the model. This loss function was proposed to counter the severe class imbalance. The dice coefficient loss is determined by the following: 
-
+![](https://github.com/weilunchen/DL/blob/unet_model/images/3c3268aa1fb095aee635da0519dabe50.png)
 Where ŷ is the predicted output and y is the ground truth. Then the loss is determined by the division of the element wise multiplication and the sum of all matrix elements of the output and the ground truth.
 
 The paper proposed an AdamW optimizer and a One Cycle scheduler for optimizer and scheduling during training. Pytorch provided both methods.
@@ -106,7 +79,7 @@ Segmented MNIST, CFD4 and Crack5005
 
 The segmented MNIST is the first dataset that we used, and it was the most often used. We created this dataset by taking the images of the standard MNIST dataset and masking its pixel intensity values. The standard MNIST is a collection of 60,000 handwritten digits and is used a lot by machine learning users. MNIST images have a one-dimensional color space with pixel values ranging from 0 (represented as pure black) to 255 (represented as pure white). The mask simply converts all pixel values above 128 (the half-point) to 255 and values lower to 0. The intention of these segmented images is to be used as labels for the original images. The original MNIST dataset can be found here: http://yann.lecun.com/exdb/mnist/
 
-
+![](https://github.com/weilunchen/DL/blob/unet_model/images/5.jpg)![](https://github.com/weilunchen/DL/blob/unet_model/images/unnamed.jpg)
 Left: a standard MNIST image (upscaled). Right: the same image after segmentation.
 
 You might think that there is not much of a challenge to learn to segment MNIST data, and you are entirely correct. The purpose of this dataset is to test whether the model trains correctly. We start with a dataset that would be simple to learn, so whenever the model does not perform well we can know for sure that the problem is related to bugs in the model and not the complexity of the dataset.
@@ -116,14 +89,14 @@ Another thing to mention is that at the same time that we mask the images we als
 
 CFD, or CrackForest Dataset, consists of 118 images of pavement cracks. This dataset was used in a ratio of 60:40 by the authors of the paper to their U-Net based model. The authors expanded this dataset by resizing the images to 128, 256 and 320. This dataset contains coloured images and ground truths of cracks in pavements. The ground truths are available in a MAT file format. By preprocessing these MAT files in Python, we can get the corresponding segmentation ground truth image back. The following figures illustrate a pavement crack and its processed ground truth:
 
-
+![](https://github.com/weilunchen/DL/blob/unet_model/images/unnamed%20(1).jpg)![](https://github.com/weilunchen/DL/blob/unet_model/images/001.png)
 A full colour image of a crack in CFD dataset and its corresponding segmentation
 
 ## Crack500
 
 Crack500 is a dataset that consists of 1500 high-resolution images, also of coloured images of cracks in roads and pavements. The dataset has been pre-separated into train, validation and test subsets. Furthermore, each image is also available as multiple cropped images that can connect together to form the full image. As these images are smaller, they are easier to work with. These images have a resolution of 640 x 360 pixels. Each of the JPG images is accompanied by its segmented PNG counterpart that has the same file name (minus the file extension, of course).
 
-
+![](https://github.com/weilunchen/DL/blob/unet_model/images/eefbafdd9f7f785f4021f19891856561.png)
 Crack500 full sized image
 
 
@@ -156,7 +129,7 @@ For feeding the model we used PyTorch’s DataLoader class. This allowed the mod
 # Results
 
 The following table depicts the results obtained by the authors:
-
+![](https://github.com/weilunchen/DL/blob/unet_model/images/93ffc37d4811c2077c6f5b05c58c89c6.png)
 
 Unfortunately, we were unable to reproduce the given results due to technical complications. Our implemented model did improve on the loss in training. However, after a while the loss converged and would not decrease further. Sadly, this loss was still too high to make any meaningful segmentations. This is the reason we could not provide result tables to match the original paper.
 # Debugging
