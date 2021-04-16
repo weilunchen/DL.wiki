@@ -10,7 +10,6 @@ Marciano Jorden (4203992), m.r.f.jorden@student.tudelft.nl
 
 16th April 2021
 
-![](https://drive.google.com/file/d/1W0ps5Os_EGeOpfAfoO3abpJ1AL76ynmu/view?usp=sharing)
 
 
 
